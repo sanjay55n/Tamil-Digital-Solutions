@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Digital Solutions | தமிழ் டிஜிட்டல் தீர்வுகள்</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Styles: Updated for a Tamil Nadu-inspired theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Using a more common and accessible Tamil-friendly font if available, or a reliable sans-serif */
+        body {
+            font-family: 'Arial', 'Noto Sans Tamil', sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #f4f4f4;
+        }
+
+        /* Header: Inspired by the colors of the Tamil Nadu state emblem/flag - Blue, Red, White/Yellow */
+        header {
+            /* Deep Blue to symbolize the ocean/sky and knowledge */
+            background: linear-gradient(135deg, #0056b3, #002d5b); 
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            margin-bottom: 0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle, .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover, .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg);
+        }
+
+        /* Hero Section: Using a relevant cultural image and color overlay */
+        .hero {
+            /* Using a common image as a placeholder for a Tamil Nadu landmark/cityscape if you can't link one, or a tech image */
+            /* Placeholder for a stunning image, e.g., 'https://images.unsplash.com/photo-1627915501867-0c14c51950d8' for a Chennai/Madras theme or 'https://images.unsplash.com/photo-1549419142-b06c8b939f60' for a broader India tech theme. Using the original for reliability. */
+            background: linear-gradient(rgba(205, 30, 40, 0.7), rgba(0, 86, 179, 0.7)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* Button: Inspired by Saffron/Yellow, a color of prosperity and traditional dress */
+        .btn {
+            display: inline-block;
+            background: #ffaa00; /* Warm Saffron/Orange-Yellow */
+            color: #333;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            animation: fadeIn 2s ease;
+        }
+
+        .btn:hover {
+            background: #e09800;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        main {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            margin-top: -40px;
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode main {
+            background-color: #2d2d2d;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 30px;
+            /* Border color: Red from Tamil Nadu flag/emblem theme */
+            border-left: 5px solid #cd1e28; 
+            border-radius: 5px;
+            background: #f9f9f9;
+            transition: transform 0.3s ease, background-color 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        body.dark-mode section {
+            background: #3a3a3a;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        section h2 {
+            /* Title Color: Blue to match the header */
+            color: #0056b3; 
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        section h2 i {
+            font-size: 1.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .service-card {
+            background: #444;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            /* Icon Color: A vibrant secondary color, perhaps green or a lighter blue */
+            color: #1abc9c; 
+            margin-bottom: 15px;
+        }
+
+        /* ... (Keep other styles like testimonials, contact form, media queries the same or adjust colors only) ... */
+
+        /* Footer: Darker shade of the main color */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background: #002d5b; /* Darker blue */
+            color: white;
+            margin-top: 40px;
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode footer {
+            background: #002d5b; /* Keep dark blue in dark mode for contrast */
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #cd1e28; /* Red divider */
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffaa00; /* Yellow hover */
+        }
+
+        .social-links a {
+            background: #444;
+            color: white;
+            /* ... other styles ... */
+        }
+
+        .social-links a:hover {
+            background: #cd1e28; /* Red hover */
+            transform: translateY(-3px);
+        }
+        
+        /* Counter Numbers: Use the primary color */
+        .counter-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #cd1e28; /* Use Red for a bold, impactful number */
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                position: static; /* Adjust for better alignment on small screens */
+            }
+            .header-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            header h1 {
+                order: 1;
+            }
+            .theme-toggle {
+                order: 2;
+            }
+            .menu-toggle {
+                order: 3;
+            }
+            nav {
+                width: 100%;
+                order: 4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1><i class="fas fa-gem"></i> Tamil Digital Solutions (தமிழ் டிஜிட்டல் தீர்வுகள்)</h1>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>தமிழகத்தின் டிஜிட்டல் பயணத்திற்கு வழிகாட்டுகிறோம் (Guiding Tamil Nadu's Digital Journey)</h2>
+            <p>We craft high-performance, culturally-resonant web solutions rooted in the heart of Tamil Nadu, built for the global market.</p>
+            <a href="#contact" class="btn">Start Your Project Today</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="about">
+            <h2><i class="fas fa-info-circle"></i> எங்களைப் பற்றி (About Us)</h2>
+            <p>We are a dedicated team of experts from **Chennai, Tamil Nadu**, passionate about fusing world-class web technology with a deep understanding of the local market. For over 10 years, we've empowered local and global businesses to succeed online, focusing on responsive design, speed, and cultural relevance.</p>
+            <p>Our methodology ensures your digital presence is not just aesthetically pleasing but also optimized for the unique demands of the Indian and international digital landscape.</p>
+            
+            <div class="counter">
+                <div class="counter-item">
+                    <div class="counter-number" id="projectsCount">0</div>
+                    <div>Projects Completed</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="clientsCount">0</div>
+                    <div>Happy Clients</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="experienceCount">0</div>
+                    <div>Years Experience</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2><i class="fas fa-cogs"></i> எங்கள் சேவைகள் (Our Services)</h2>
+            <p>We offer a comprehensive range of web development and design services to meet your business needs, delivered with a local touch and global standards.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Web Development (இணையதள மேம்பாடு)</h3>
+                    <p>Custom websites built with the latest technologies for top performance.</p>
+                    <button class="btn service-btn" data-service="Web Development">Learn More</button>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>UI/UX Design (பயனர் வடிவமைப்பு)</h3>
+                    <p>User-centered designs that enhance engagement and conversion with local sensibilities.</p>
+                    <button class="btn service-btn" data-service="UI/UX Design">Learn More</button>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>E-Commerce (மின்வணிகம்)</h3>
+                    <p>Scalable online stores driving sales across India and the world.</p>
+                    <button class="btn service-btn" data-service="E-Commerce">Learn More</button>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Local SEO (உள்ளூர் எஸ்சிஓ)</h3>
+                    <p>Improve your ranking in local searches across Tamil Nadu and beyond.</p>
+                    <button class="btn service-btn" data-service="SEO Optimization">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <h2><i class="fas fa-briefcase"></i> எங்கள் பணிகள் (Our Work)</h2>
+            <p>Take a look at some of our recent projects that showcase our capabilities and commitment to quality.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3>Madurai E-Store Project</h3>
+                    <p>Fully responsive online store for a local garment manufacturer.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>Coimbatore News Portal</h3>
+                    <p>High-traffic news website with custom Tamil-language CMS.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Tiruppur Logistics App</h3>
+                    <p>Cross-platform application for an efficient textile logistics company.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-comments"></i> வாடிக்கையாளர் மதிப்புரைகள் (Client Testimonials)</h2>
+            <p>Here's what our valued clients have to say about working with us.</p>
+            
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Tamil Digital Solutions truly understood our needs for the local Chennai market. The results were fantastic!"</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Priya S">
+                        <div>
+                            <strong>Priya S.</strong>
+                            <p>Marketing Head, Chennai Start-up</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"The team's technical expertise is unparalleled. They delivered our project on time and within budget."</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rajesh K">
+                        <div>
+                            <strong>Rajesh K.</strong>
+                            <p>CEO, Madurai Textiles</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"Excellent support and seamless execution. Highly recommend for any business in Tamil Nadu looking to go digital."</p>
+                    <div class="author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Shanthi R">
+                        <div>
+                            <strong>Shanthi R.</strong>
+                            <p>Owner, Kovai Boutique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2><i class="fas fa-envelope"></i> எங்களைத் தொடர்பு கொள்ள (Contact Us)</h2>
+            <p>Ready to start your project? Get in touch with us today!</p>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Enter subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="Tell us about your project" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Rooted in Tamil Nadu, serving the world. We build digital success stories with passion and expertise.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> **10/7, IT Highway, Thoraipakkam, Chennai - 600097, Tamil Nadu, India.**</li>
+                    <li><i class="fas fa-phone"></i> +91 44 1234 5678</li>
+                    <li><i class="fas fa-envelope"></i> **vanakkam@tamildigitalsolutions.com**</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Tamil Digital Solutions. All rights reserved. | சென்னை, தமிழ்நாடு</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript Code remains the same for functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking a link
+                    if (navMenu.classList.contains('show')) {
+                        navMenu.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real application, you would send this data to a server
+                console.log('Form submitted:', { name, email, subject, message });
+                
+                // Show success message
+                alert(`நன்றி ${name}! Your message has been sent. We'll get back to you soon.`);
+                
+                // Reset form
+                this.reset();
+            });
+            
+            // Service buttons
+            const serviceButtons = document.querySelectorAll('.service-btn');
+            serviceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const service = this.getAttribute('data-service');
+                    alert(`You selected: ${service}. We'll contact you with more information.`);
+                });
+            });
+            
+            // Animated counters
+            function animateCounter(element, target, duration) {
+                let start = 0;
+                const increment = target / (duration / 16); // 60fps
+                
+                const updateCounter = () => {
+                    start += increment;
+                    if (start < target) {
+                        element.textContent = Math.floor(start);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        element.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            }
+            
+            // Scroll animation for sections
+            function checkVisibility() {
+                const sections = document.querySelectorAll('section');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (sectionTop < windowHeight * 0.85) {
+                        section.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Initialize
+            window.addEventListener('scroll', checkVisibility);
+            checkVisibility(); // Check on page load
+            
+            // Start counters when about section is visible
+            const aboutSection = document.getElementById('about');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(document.getElementById('projectsCount'), 250, 2000);
+                        animateCounter(document.getElementById('clientsCount'), 150, 2000);
+                        animateCounter(document.getElementById('experienceCount'), 10, 2000);
+                        observer.unobserve(aboutSection);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(aboutSection);
+        });
+    </script>
+</body>
+</html>
